@@ -1,7 +1,7 @@
 export const profile = {
   name: "Seab Lundy",
   initials: "SL",
-  title: "DevOps Engineer",
+  title: "Java Spring Boot Developer — Microservices",
   location: "Phnom Penh, Cambodia",
   email: "seablundy@gmail.com",
   website: "https://www.lundy.work",
@@ -9,7 +9,7 @@ export const profile = {
   github: "https://github.com/lundyseab",
   linkedin: "https://www.linkedin.com/in/lundy-seab",
   summary:
-    "DevOps Engineer (2+ years) with DevSecOps knowledge and experience designing and operating Kubernetes-based platforms, CI/CD pipelines, and secure cloud-native environments. Working according to organizational policies, standards, and procedures, committed to long-term growth while delivering reliable and scalable enterprise infrastructure. Skilled in Kubernetes, Jenkins, Argo CD, Ansible, HashiCorp Vault, and GitOps, with a strong background in automation, networking, and mentoring teams to deliver production-ready solutions.",
+    "Java Spring Boot Developer building microservices for the banking sector, with 2+ years of hands-on DevOps and DevSecOps experience operating Kubernetes platforms and CI/CD pipelines. Designs RESTful services with Spring Boot, Spring Security, PostgreSQL, Redis, and Keycloak, and ships them through GitOps workflows with Jenkins, Argo CD, and Docker. Strong background in automation, networking, and mentoring teams to deliver production-ready systems.",
 };
 
 export type SkillCategory = {
@@ -19,20 +19,30 @@ export type SkillCategory = {
 
 export const skillCategories: SkillCategory[] = [
   {
-    name: "Cloud & Container Platforms",
-    skills: ["Kubernetes (K8s)", "Docker", "AWS", "GCP", "DigitalOcean"],
+    name: "Backend & Microservices",
+    skills: [
+      "Java",
+      "Spring Boot",
+      "Spring Security",
+      "Spring Data JPA",
+      "Spring Cloud",
+      "REST APIs",
+      "Microservices",
+      "Maven",
+      "Keycloak (SSO)",
+    ],
+  },
+  {
+    name: "Data & Storage",
+    skills: ["PostgreSQL", "Redis", "MinIO"],
   },
   {
     name: "CI/CD & GitOps",
     skills: ["Jenkins", "GitHub Actions", "Argo CD", "Git"],
   },
   {
-    name: "Infrastructure & Automation",
-    skills: ["Ansible", "Linux Administration", "Bash", "HashiCorp Vault"],
-  },
-  {
-    name: "Networking & Service Mesh",
-    skills: ["Cilium", "Istio Service Mesh", "MikroTik", "UniFi", "VPN", "DNS"],
+    name: "Cloud & Container Platforms",
+    skills: ["Kubernetes (K8s)", "Docker", "AWS", "GCP", "DigitalOcean"],
   },
   {
     name: "Security & DevSecOps",
@@ -42,27 +52,21 @@ export const skillCategories: SkillCategory[] = [
       "Gitleaks",
       "JFrog",
       "OWASP Dependency-Check",
-      "Keycloak",
       "PKI",
       "SSL/TLS",
     ],
+  },
+  {
+    name: "Networking & Service Mesh",
+    skills: ["Cilium", "Istio Service Mesh", "MikroTik", "UniFi", "VPN", "DNS"],
   },
   {
     name: "Monitoring & Logging",
     skills: ["Prometheus", "Grafana", "ELK Stack"],
   },
   {
-    name: "Application Technologies",
-    skills: [
-      "Java",
-      "Python",
-      "Bash",
-      "PostgreSQL",
-      "Redis",
-      "MinIO",
-      "Spring Boot",
-      "REST APIs",
-    ],
+    name: "Infrastructure & Automation",
+    skills: ["Ansible", "Linux Administration", "Bash", "Python", "HashiCorp Vault"],
   },
 ];
 
@@ -82,6 +86,24 @@ export type Experience = {
 };
 
 export const experiences: Experience[] = [
+  {
+    company: "AMK Microfinance Institution (via Jobify)",
+    location: "Phnom Penh",
+    position: "Java Spring Boot Developer (Microservice)",
+    type: "Outsourced · Full Time",
+    period: "Nov 2026 — Present",
+    roles: [
+      {
+        title: "Java Spring Boot Developer · Microservices",
+        period: "10 Nov 2026 — Present",
+        bullets: [
+          "Develop and maintain Spring Boot microservices for AMK Bank's core and digital banking platforms.",
+          "Design RESTful APIs and integrate services with PostgreSQL, Redis, and Keycloak-based authentication.",
+          "Collaborate with DevOps and QA teams on containerised delivery through CI/CD pipelines.",
+        ],
+      },
+    ],
+  },
   {
     company: "Korea Software HRD Center",
     location: "Phnom Penh",
@@ -137,35 +159,25 @@ export const experiences: Experience[] = [
   },
 ];
 
+export type ProjectTag = "backend" | "devops";
+
 export type Project = {
   name: string;
   org: string;
   year: string;
   featured: boolean;
+  tags: ProjectTag[];
   stack: string[];
   bullets: string[];
 };
 
 export const projects: Project[] = [
   {
-    name: "AI on Kubernetes Cluster",
-    org: "Korea Software HRD Center",
-    year: "2026",
-    featured: true,
-    stack: ["Kubernetes", "Cilium", "Istio Service Mesh", "Prometheus", "Grafana"],
-    bullets: [
-      "Designed and deployed a lightweight Kubernetes cluster to support AI workloads, internal services, and cloud-native applications.",
-      "Implemented Cilium CNI for container networking.",
-      "Configured Istio Service Mesh to provide secure service-to-service communication, traffic management, and mutual TLS.",
-      "Implemented monitoring with Prometheus, and Grafana.",
-      "Applied DevOps and DevSecOps practices to improve infrastructure automation, security, scalability, and operational reliability.",
-    ],
-  },
-  {
     name: "Online Examination Platform (Spring Boot)",
     org: "Korea Software HRD Center",
     year: "2024",
     featured: true,
+    tags: ["backend", "devops"],
     stack: [
       "Spring Boot",
       "PostgreSQL",
@@ -183,10 +195,26 @@ export const projects: Project[] = [
     ],
   },
   {
+    name: "AI on Kubernetes Cluster",
+    org: "Korea Software HRD Center",
+    year: "2026",
+    featured: true,
+    tags: ["devops"],
+    stack: ["Kubernetes", "Cilium", "Istio Service Mesh", "Prometheus", "Grafana"],
+    bullets: [
+      "Designed and deployed a lightweight Kubernetes cluster to support AI workloads, internal services, and cloud-native applications.",
+      "Implemented Cilium CNI for container networking.",
+      "Configured Istio Service Mesh to provide secure service-to-service communication, traffic management, and mutual TLS.",
+      "Implemented monitoring with Prometheus, and Grafana.",
+      "Applied DevOps and DevSecOps practices to improve infrastructure automation, security, scalability, and operational reliability.",
+    ],
+  },
+  {
     name: "Automated PaaS Platform",
     org: "Korea Software HRD Center",
     year: "2024",
     featured: false,
+    tags: ["devops"],
     stack: ["Kubernetes", "Jenkins", "Argo CD", "PKI", "cert-manager"],
     bullets: [
       "Kubernetes-based Platform-as-a-Service that automates application delivery from source-code repositories to production environments — Top 3 Project recognition.",

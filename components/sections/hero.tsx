@@ -8,9 +8,9 @@ import { Button } from "@/components/ui/button";
 import { profile } from "@/lib/data";
 
 const statusBadges = [
+  { label: "spring: UP", color: "bg-success" },
   { label: "k8s: Running", color: "bg-success" },
   { label: "ci/cd: Passing", color: "bg-success" },
-  { label: "gitops: Synced", color: "bg-success" },
 ];
 
 export function Hero() {

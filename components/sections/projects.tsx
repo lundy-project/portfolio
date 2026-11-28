@@ -30,8 +30,15 @@ export function Projects() {
                   </Badge>
                 ) : null}
               </CardTitle>
-              <CardDescription className="font-mono text-xs">
-                {project.org} · {project.year}
+              <CardDescription className="flex flex-wrap items-center gap-2 font-mono text-xs">
+                <span>
+                  {project.org} · {project.year}
+                </span>
+                {project.tags.map((tag) => (
+                  <Badge key={tag} variant="outline" className="px-1.5 py-0 text-[10px]">
+                    #{tag}
+                  </Badge>
+                ))}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">

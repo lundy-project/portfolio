@@ -16,13 +16,13 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.lundy.work"),
-  title: "Seab Lundy — DevOps Engineer",
+  title: "Seab Lundy — Java Spring Boot Developer",
   description:
-    "DevOps Engineer in Phnom Penh specializing in Kubernetes platforms, CI/CD pipelines, GitOps, infrastructure automation, and DevSecOps.",
+    "Java Spring Boot Developer in Phnom Penh building microservices for banking, with hands-on DevOps experience in Kubernetes, CI/CD, and GitOps.",
   openGraph: {
-    title: "Seab Lundy — DevOps Engineer",
+    title: "Seab Lundy — Java Spring Boot Developer",
     description:
-      "Kubernetes, CI/CD, GitOps, infrastructure automation, and DevSecOps.",
+      "Spring Boot microservices, Kubernetes, CI/CD, and GitOps.",
     url: "https://www.lundy.work",
     siteName: "Seab Lundy",
     type: "website",

@@ -16,7 +16,16 @@ type HistoryEntry = {
   output: React.ReactNode;
 };
 
-const PROMPT = "lundy@k8s-cluster:~$";
+const PROMPT = "lundy@spring-boot:~$";
+
+const springBanner = [
+  "  .   ____          _            __ _ _",
+  " /\\\\ / ___'_ __ _ _(_)_ __  __ _ \\ \\ \\ \\",
+  "( ( )\\___ | '_ | '_| | '_ \\/ _` | \\ \\ \\ \\",
+  " \\\\/  ___)| |_)| | | | | || (_| |  ) ) ) )",
+  "  '  |____| .__|_| |_|_| |_\\__, | / / / /",
+  " =========|_|==============|___/=/_/_/_/",
+].join("\n");
 
 function Muted({ children }: { children: React.ReactNode }) {
   return <span className="text-white/80">{children}</span>;
@@ -26,13 +35,13 @@ function Ok({ children }: { children: React.ReactNode }) {
   return <span className="text-success">{children}</span>;
 }
 
-const bootOutput = (
+const kubectlOutput = (
   <div>
     <p className="text-white/80">apiVersion: career/v1</p>
     <p className="text-white/80">kind: DevOpsEngineer</p>
     <p className="text-white/80">spec:</p>
     <p className="pl-4 text-white/80">
-      platform: <span className="text-terminal-foreground">[k8s, docker]</span>
+      platform: <span className="text-terminal-foreground">[k8s, docker, istio]</span>
     </p>
     <p className="pl-4 text-white/80">
       cicd: <span className="text-terminal-foreground">[jenkins, argocd, github-actions]</span>
@@ -47,6 +56,31 @@ const bootOutput = (
     <p className="pl-4 text-white/80">
       ready: <span className="text-success">true</span>
     </p>
+  </div>
+);
+
+function J({ children }: { children: React.ReactNode }) {
+  return <span className="text-warning">{children}</span>;
+}
+
+const bootOutput = (
+  <div>
+    <p className="text-white/80">{"{"}</p>
+    <p className="pl-4 text-white/80">
+      <J>&quot;app&quot;</J>: {"{"} <J>&quot;name&quot;</J>: &quot;seab-lundy&quot;, <J>&quot;role&quot;</J>:{" "}
+      <span className="text-terminal-foreground">&quot;Java Spring Boot Developer&quot;</span> {"}"},
+    </p>
+    <p className="pl-4 text-white/80">
+      <J>&quot;stack&quot;</J>:{" "}
+      <span className="text-terminal-foreground">
+        [&quot;spring-boot&quot;, &quot;postgresql&quot;, &quot;redis&quot;, &quot;kubernetes&quot;, &quot;argocd&quot;]
+      </span>
+      ,
+    </p>
+    <p className="pl-4 text-white/80">
+      <J>&quot;status&quot;</J>: <span className="text-success">&quot;UP&quot;</span>
+    </p>
+    <p className="text-white/80">{"}"}</p>
     <p className="mt-1">
       Type <span className="text-warning">help</span> to see available commands.
     </p>
@@ -68,21 +102,107 @@ function runCommand(raw: string): React.ReactNode | "clear" {
         <div>
           <Muted>available commands:</Muted>
           {[
+            ["# backend", ""],
+            ["java -version", "runtime"],
+            ["mvn spring-boot:run", "boot the app"],
+            ["health", "curl /actuator/health"],
+            ["# platform", ""],
+            ["kubectl get pods", "what's running"],
+            ["kubectl", "get engineer lundy -o yaml"],
+            ["# about", ""],
             ["whoami", "who I am"],
-            ["skills", "tools I run in production"],
+            ["skills", "what I build with"],
             ["experience", "where I've shipped"],
             ["projects", "things I've built"],
             ["education", "degrees & languages"],
             ["contact", "how to reach me"],
             ["clear", "wipe the terminal"],
-          ].map(([cmd, desc]) => (
-            <p key={cmd} className="pl-4">
-              <span className="text-warning">{cmd.padEnd(12, " ")}</span>
-              <Muted># {desc}</Muted>
-            </p>
-          ))}
+          ].map(([cmd, desc]) =>
+            desc === "" ? (
+              <p key={cmd} className="pl-2 pt-1">
+                <Muted>{cmd}</Muted>
+              </p>
+            ) : (
+              <p key={cmd} className="pl-4">
+                <span className="text-warning">{cmd.padEnd(20, " ")}</span>
+                <Muted># {desc}</Muted>
+              </p>
+            )
+          )}
         </div>
       );
+    case "java -version":
+    case "java --version":
+    case "java":
+      return (
+        <div>
+          <p>openjdk version &quot;21.0.4&quot; 2024-07-16 LTS</p>
+          <Muted>OpenJDK Runtime Environment Temurin-21.0.4+7 (build 21.0.4+7-LTS)</Muted>
+          <Muted>OpenJDK 64-Bit Server VM Temurin-21.0.4+7 (build 21.0.4+7-LTS, mixed mode, sharing)</Muted>
+        </div>
+      );
+    case "mvn spring-boot:run":
+    case "mvn":
+    case "./mvnw spring-boot:run":
+      return (
+        <div>
+          <pre className="text-success">{springBanner}</pre>
+          <Muted>:: Spring Boot ::                (v3.4.0)</Muted>
+          <p className="mt-1">
+            <Muted>INFO  --- [main] PortfolioApplication :</Muted> Tomcat started on port 8080 (http)
+          </p>
+          <p>
+            <Muted>INFO  --- [main] PortfolioApplication :</Muted>{" "}
+            <Ok>Started PortfolioApplication in 1.337 seconds</Ok>
+          </p>
+        </div>
+      );
+    case "health":
+    case "curl /actuator/health":
+    case "curl localhost:8080/actuator/health":
+      return (
+        <div>
+          <p className="text-white/80">
+            {"{"} <J>&quot;status&quot;</J>: <Ok>&quot;UP&quot;</Ok>, <J>&quot;components&quot;</J>: {"{"}
+          </p>
+          <p className="pl-4 text-white/80">
+            <J>&quot;db&quot;</J>: <Ok>&quot;UP&quot;</Ok>, <J>&quot;redis&quot;</J>: <Ok>&quot;UP&quot;</Ok>,{" "}
+            <J>&quot;keycloak&quot;</J>: <Ok>&quot;UP&quot;</Ok>, <J>&quot;k8s&quot;</J>: <Ok>&quot;UP&quot;</Ok>
+          </p>
+          <p className="text-white/80">{"} }"}</p>
+        </div>
+      );
+    case "kubectl get pods":
+    case "kubectl get pod":
+    case "k get pods":
+      return (
+        <div>
+          <pre>
+            <Muted>{"NAME                          READY   STATUS    RESTARTS   AGE"}</Muted>
+            {"\n"}
+            {[
+              ["api-gateway-7d9f8c6b5-x2k4p", "1/1"],
+              ["account-svc-5f6d7c8b9-q8w3e", "1/1"],
+              ["exam-svc-6c7d8e9f1-r5t6y", "1/1"],
+              ["notify-svc-8b9c1d2e3-u7i8o", "1/1"],
+              ["keycloak-0", "1/1"],
+              ["postgresql-0", "1/1"],
+              ["redis-0", "1/1"],
+            ].map(([name, ready]) => (
+              <span key={name}>
+                {name.padEnd(30, " ")}
+                {ready.padEnd(8, " ")}
+                <Ok>{"Running".padEnd(10, " ")}</Ok>
+                {"0".padEnd(11, " ")}
+                14d{"\n"}
+              </span>
+            ))}
+          </pre>
+        </div>
+      );
+    case "kubectl":
+    case "kubectl get engineer lundy -o yaml":
+      return kubectlOutput;
     case "whoami":
       return (
         <div>
@@ -223,7 +343,7 @@ function runCommand(raw: string): React.ReactNode | "clear" {
 
 export function InteractiveTerminal() {
   const [history, setHistory] = useState<HistoryEntry[]>([
-    { command: "kubectl get engineer lundy -o yaml", output: bootOutput },
+    { command: "curl -s localhost:8080/actuator/info | jq", output: bootOutput },
   ]);
   const [input, setInput] = useState("");
   const [commandLog, setCommandLog] = useState<string[]>([]);
@@ -283,7 +403,7 @@ export function InteractiveTerminal() {
         <span className="size-3 rounded-full bg-[#febc2e]" />
         <span className="size-3 rounded-full bg-[#28c840]" />
         <span className="ml-2 font-mono text-xs text-white/50">
-          lundy@k8s-cluster: ~ — interactive
+          lundy@spring-boot: ~ — interactive
         </span>
       </div>
       <div

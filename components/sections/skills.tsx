@@ -1,11 +1,12 @@
 import {
+  Activity,
   Boxes,
+  Code2,
+  Database,
   GitBranch,
-  Network,
   ServerCog,
   Shield,
   Waypoints,
-  Code2,
 } from "lucide-react";
 
 import { Section } from "@/components/section";
@@ -14,18 +15,19 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { skillCategories } from "@/lib/data";
 
 const icons: Record<string, React.ComponentType<{ className?: string }>> = {
-  "Cloud & Containers": Boxes,
+  "Backend & Microservices": Code2,
+  "Data & Storage": Database,
   "CI/CD & GitOps": GitBranch,
+  "Cloud & Container Platforms": Boxes,
+  "Security & DevSecOps": Shield,
+  "Networking & Service Mesh": Waypoints,
+  "Monitoring & Logging": Activity,
   "Infrastructure & Automation": ServerCog,
-  "CNI & Service Mesh": Waypoints,
-  DevSecOps: Shield,
-  Networking: Network,
-  Programming: Code2,
 };
 
 export function Skills() {
   return (
-    <Section id="skills" title="ls ./skills" subtitle="tools I run in production">
+    <Section id="skills" title="ls ./skills" subtitle="what I build with and run in production">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {skillCategories.map((category) => {
           const Icon = icons[category.name] ?? Boxes;

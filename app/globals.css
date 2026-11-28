@@ -148,8 +148,15 @@
   }
 }
 
+@keyframes arch-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
 @theme inline {
   --animate-devops-float: devops-float 12s ease-in-out infinite;
+  --animate-arch-flow: arch-flow 1.6s linear infinite;
 }
 
 @layer base {
