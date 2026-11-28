@@ -1,7 +1,7 @@
 import { Section } from "@/components/section";
 import { Badge } from "@/components/ui/badge";
 
-type NodeKind = "gateway" | "service" | "data" | "platform" | "client";
+type NodeKind = "gateway" | "service" | "data" | "platform" | "client" | "broker";
 
 type Node = {
   id: string;
@@ -18,36 +18,40 @@ type Node = {
 const W = 96;
 const H = 44;
 
+// StackNotes: Next.js web -> API Gateway (rate limit + JWT) -> Spring Boot
+// services, each owning its own PostgreSQL; Kafka carries events between
+// services; Jenkins builds, Argo CD syncs, Prometheus/Grafana observe.
 const nodes: Node[] = [
-  { id: "client", label: "Client", sub: "web / mobile", kind: "client", x: 24, y: 218, title: "Web and mobile clients calling the public API" },
-  { id: "gateway", label: "API Gateway", sub: "Spring Cloud Gateway", kind: "gateway", x: 176, y: 218, w: 132, title: "Spring Cloud Gateway: routing, rate limiting, JWT validation" },
-  { id: "keycloak", label: "Keycloak", sub: "OIDC / SSO", kind: "platform", x: 194, y: 96, title: "Keycloak issues tokens; services validate them with Spring Security" },
-  { id: "svc1", label: "account-svc", sub: "Spring Boot", kind: "service", x: 384, y: 128, w: 112, title: "Spring Boot service: accounts domain, REST + JPA" },
-  { id: "svc2", label: "exam-svc", sub: "Spring Boot", kind: "service", x: 384, y: 218, w: 112, title: "Spring Boot service: exams domain, Redis sessions" },
-  { id: "svc3", label: "notify-svc", sub: "Spring Boot", kind: "service", x: 384, y: 308, w: 112, title: "Spring Boot service: notifications, consumes events" },
-  { id: "broker", label: "Events", sub: "message queue", kind: "platform", x: 392, y: 400, title: "Async events between services (queue / topic)" },
-  { id: "pg", label: "PostgreSQL", sub: "primary store", kind: "data", x: 584, y: 128, title: "PostgreSQL via Spring Data JPA" },
-  { id: "redis", label: "Redis", sub: "cache / session", kind: "data", x: 584, y: 218, title: "Redis for caching and session management" },
-  { id: "minio", label: "MinIO", sub: "object storage", kind: "data", x: 584, y: 308, title: "MinIO S3-compatible object storage for files" },
-  { id: "jenkins", label: "Jenkins", sub: "build · scan · push", kind: "platform", x: 778, y: 96, title: "Jenkins builds the image, runs SonarQube/Trivy, pushes to registry" },
-  { id: "argocd", label: "Argo CD", sub: "GitOps sync", kind: "platform", x: 778, y: 196, title: "Argo CD syncs the Helm chart into the cluster" },
+  { id: "client", label: "Next.js Web", sub: "browser / SSR", kind: "client", x: 24, y: 218, title: "Next.js frontend: server-rendered pages calling the gateway" },
+  { id: "gateway", label: "API Gateway", sub: "rate limit · JWT · routes", kind: "gateway", x: 176, y: 218, w: 140, title: "Spring Cloud Gateway: per-client rate limiting, JWT validation, routing" },
+  { id: "keycloak", label: "Keycloak", sub: "OIDC / SSO", kind: "platform", x: 198, y: 96, title: "Keycloak issues tokens; the gateway and services validate them" },
+  { id: "redis", label: "Redis", sub: "rate-limit buckets", kind: "data", x: 198, y: 340, title: "Redis backs the gateway's token-bucket rate limiter and short-lived caches" },
+  { id: "svc1", label: "workspace-svc", sub: "Spring Boot", kind: "service", x: 384, y: 128, w: 112, title: "Workspaces and membership" },
+  { id: "svc2", label: "question-svc", sub: "Spring Boot", kind: "service", x: 384, y: 218, w: 112, title: "Questions, answers and accepted solutions; publishes events to Kafka" },
+  { id: "svc3", label: "notify-svc", sub: "Spring Boot", kind: "service", x: 384, y: 308, w: 112, title: "Consumes Kafka events and pushes notifications" },
+  { id: "kafka", label: "Kafka", sub: "question.* topics", kind: "broker", x: 392, y: 400, title: "Apache Kafka: asynchronous events between services" },
+  { id: "pg1", label: "PostgreSQL", sub: "workspace-db", kind: "data", x: 584, y: 128, title: "Database per service: workspace-svc owns workspace-db" },
+  { id: "pg2", label: "PostgreSQL", sub: "question-db", kind: "data", x: 584, y: 218, title: "Database per service: question-svc owns question-db" },
+  { id: "pg3", label: "PostgreSQL", sub: "notify-db", kind: "data", x: 584, y: 308, title: "Database per service: notify-svc owns notify-db" },
+  { id: "jenkins", label: "Jenkins", sub: "build · scan · push", kind: "platform", x: 778, y: 96, title: "Jenkins builds each service image, runs Gitleaks/SonarQube/Trivy, pushes to registry" },
+  { id: "argocd", label: "Argo CD", sub: "GitOps sync", kind: "platform", x: 778, y: 196, title: "Argo CD syncs every service's manifests into the cluster" },
   { id: "observe", label: "Prometheus", sub: "+ Grafana", kind: "platform", x: 778, y: 296, title: "Prometheus scrapes /actuator/prometheus; Grafana dashboards" },
 ];
 
-type Edge = { from: string; to: string; dashed?: boolean; bidi?: boolean };
+type Edge = { from: string; to: string; dashed?: boolean };
 
 const edges: Edge[] = [
   { from: "client", to: "gateway" },
   { from: "gateway", to: "keycloak", dashed: true },
+  { from: "gateway", to: "redis", dashed: true },
   { from: "gateway", to: "svc1" },
   { from: "gateway", to: "svc2" },
   { from: "gateway", to: "svc3" },
-  { from: "svc1", to: "pg" },
-  { from: "svc2", to: "pg" },
-  { from: "svc2", to: "redis" },
-  { from: "svc3", to: "minio" },
-  { from: "svc1", to: "broker", dashed: true },
-  { from: "svc3", to: "broker", dashed: true },
+  { from: "svc1", to: "pg1" },
+  { from: "svc2", to: "pg2" },
+  { from: "svc3", to: "pg3" },
+  { from: "svc2", to: "kafka" },
+  { from: "kafka", to: "svc3" },
   { from: "jenkins", to: "argocd" },
   { from: "argocd", to: "svc1", dashed: true },
 ];
@@ -81,12 +85,14 @@ const kindStyles: Record<NodeKind, string> = {
   gateway: "fill-primary/10 stroke-primary",
   service: "fill-card stroke-primary/70",
   data: "fill-accent stroke-accent-foreground/40",
+  broker: "fill-warning/15 stroke-warning",
   platform: "fill-card stroke-border",
 };
 
 const legend: { kind: NodeKind; label: string; swatch: string }[] = [
-  { kind: "gateway", label: "Gateway", swatch: "bg-primary/10 border-primary" },
+  { kind: "gateway", label: "Gateway (rate limit + auth)", swatch: "bg-primary/10 border-primary" },
   { kind: "service", label: "Spring Boot service", swatch: "bg-card border-primary/70" },
+  { kind: "broker", label: "Kafka", swatch: "bg-warning/15 border-warning" },
   { kind: "data", label: "Data store", swatch: "bg-accent border-accent-foreground/40" },
   { kind: "platform", label: "Platform / GitOps", swatch: "bg-card border-border" },
 ];
@@ -96,7 +102,7 @@ export function Architecture() {
     <Section
       id="architecture"
       title="cat ./architecture"
-      subtitle="how I build and ship a service"
+      subtitle="StackNotes — how I build and ship microservices"
       bgVariant="sides"
     >
       <div className="rounded-xl border border-border/60 bg-card/60 p-3 sm:p-5">
@@ -104,7 +110,7 @@ export function Architecture() {
           <svg
             viewBox="0 0 920 470"
             role="img"
-            aria-label="Microservices architecture: clients call a Spring Cloud Gateway that authenticates with Keycloak and routes to Spring Boot services backed by PostgreSQL, Redis and MinIO, running on Kubernetes with Istio, deployed by Jenkins and Argo CD, observed with Prometheus and Grafana."
+            aria-label="StackNotes microservices architecture: a Next.js web app calls an API Gateway that enforces rate limiting and JWT validation with Keycloak and Redis, then routes to Spring Boot services (workspace, question, notify), each with its own PostgreSQL database. The question service publishes events to Kafka which the notify service consumes. Everything runs on Kubernetes, built by Jenkins, deployed by Argo CD, observed with Prometheus and Grafana."
             className="min-w-[720px] text-xs"
             width="100%"
           >
@@ -136,10 +142,8 @@ export function Architecture() {
               kubernetes cluster
             </text>
             <text x="724" y="78" textAnchor="end" className="fill-muted-foreground font-mono">
-              istio mesh · mTLS · cert-manager
+              database per service · async via kafka
             </text>
-
-            {/* CI/CD rail label */}
             <text x="826" y="78" textAnchor="middle" className="fill-muted-foreground font-mono">
               ci/cd · observability
             </text>
@@ -209,7 +213,7 @@ export function Architecture() {
             </Badge>
           ))}
           <span className="ml-auto text-muted-foreground">
-            # request flow left → right · dashed = async / control plane
+            # solid = sync request · dashed = auth / cache / control plane
           </span>
         </div>
       </div>

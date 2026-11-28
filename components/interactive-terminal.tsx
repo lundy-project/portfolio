@@ -182,9 +182,10 @@ function runCommand(raw: string): React.ReactNode | "clear" {
             {"\n"}
             {[
               ["api-gateway-7d9f8c6b5-x2k4p", "1/1"],
-              ["account-svc-5f6d7c8b9-q8w3e", "1/1"],
-              ["exam-svc-6c7d8e9f1-r5t6y", "1/1"],
+              ["workspace-svc-5f6d7c8b9-q8w3e", "1/1"],
+              ["question-svc-6c7d8e9f1-r5t6y", "1/1"],
               ["notify-svc-8b9c1d2e3-u7i8o", "1/1"],
+              ["kafka-0", "1/1"],
               ["keycloak-0", "1/1"],
               ["postgresql-0", "1/1"],
               ["redis-0", "1/1"],
