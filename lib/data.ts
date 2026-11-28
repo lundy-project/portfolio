@@ -87,7 +87,7 @@ export type Experience = {
 
 export const experiences: Experience[] = [
   {
-    company: "AMK Microfinance Institution (via Jobify)",
+    company: "AMK Bank Plc (via Jobify)",
     location: "Phnom Penh",
     position: "Java Spring Boot Developer (Microservice)",
     type: "Outsourced · Full Time",
@@ -97,7 +97,7 @@ export const experiences: Experience[] = [
         title: "Java Spring Boot Developer · Microservices",
         period: "10 Nov 2026 — Present",
         bullets: [
-          "Develop and maintain Spring Boot microservices for AMK Bank's core and digital banking platforms.",
+          "Develop and maintain Spring Boot microservices for AMK Bank Plc's core and digital banking platforms.",
           "Design RESTful APIs and integrate services with PostgreSQL, Redis, and Keycloak-based authentication.",
           "Collaborate with DevOps and QA teams on containerised delivery through CI/CD pipelines.",
         ],
