@@ -9,7 +9,7 @@ export const profile = {
   github: "https://github.com/lundyseab",
   linkedin: "https://www.linkedin.com/in/lundy-seab",
   summary:
-    "Java Spring Boot Developer building microservices for the banking sector, with 2+ years of hands-on DevOps and DevSecOps experience operating Kubernetes platforms and CI/CD pipelines. Designs RESTful services with Spring Boot, Spring Security, PostgreSQL, Redis, and Keycloak, and ships them through GitOps workflows with Jenkins, Argo CD, and Docker. Strong background in automation, networking, and mentoring teams to deliver production-ready systems.",
+    "Java Spring Boot Developer with more than 2 years of application development, teaching, and mentoring. Proficient in backend programming and DevOps, with hands-on experience building an online examination platform and leading projects such as StackNotes (microservices), TestPilot, and APILens. I take technical ideas to real-world systems, from design and development to deployment, while strengthening teamwork and problem-solving along the way.",
 };
 
 export type SkillCategory = {
@@ -23,13 +23,14 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       "Java",
       "Spring Boot",
+      "Spring MVC",
       "Spring Security",
-      "Spring Data JPA",
-      "Spring Cloud",
-      "REST APIs",
+      "JWT",
       "Microservices",
-      "Maven",
+      "API Gateway",
+      "Kafka",
       "Keycloak (SSO)",
+      "Web Development",
     ],
   },
   {
@@ -38,27 +39,19 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     name: "CI/CD & GitOps",
-    skills: ["Jenkins", "GitHub Actions", "Argo CD", "Git"],
+    skills: ["Secure CI/CD", "Jenkins", "Argo CD", "Git", "GitHub"],
   },
   {
     name: "Cloud & Container Platforms",
-    skills: ["Kubernetes (K8s)", "Docker", "AWS", "GCP", "DigitalOcean"],
+    skills: ["Kubernetes", "Docker", "AWS (ECS, EKS)", "DigitalOcean"],
   },
   {
     name: "Security & DevSecOps",
-    skills: [
-      "SonarQube",
-      "Trivy",
-      "Gitleaks",
-      "JFrog",
-      "OWASP Dependency-Check",
-      "PKI",
-      "SSL/TLS",
-    ],
+    skills: ["Gitleaks", "SonarQube", "Trivy", "OWASP ZAP", "PKI", "SSL/TLS"],
   },
   {
     name: "Networking & Service Mesh",
-    skills: ["Cilium", "Istio Service Mesh", "MikroTik", "UniFi", "VPN", "DNS"],
+    skills: ["Networking", "Istio Service Mesh", "MikroTik", "UniFi", "VPN", "DNS"],
   },
   {
     name: "Monitoring & Logging",
@@ -66,7 +59,7 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     name: "Infrastructure & Automation",
-    skills: ["Ansible", "Linux Administration", "Bash", "Python", "HashiCorp Vault"],
+    skills: ["Linux", "Bash Script", "Ansible", "HashiCorp Vault"],
   },
 ];
 
@@ -107,36 +100,32 @@ export const experiences: Experience[] = [
   {
     company: "Korea Software HRD Center",
     location: "Phnom Penh",
-    position: "DevOps Engineer, Instructor & Network Admin",
+    position: "IT Instructor, DevOps Engineer & Network Administrator",
     type: "Full Time",
-    period: "2024 — 2026",
+    period: "Jan 2024 — Jul 2026",
     roles: [
       {
-        title: "DevOps Engineer & Network Administration",
-        period: "Jan 2024 — Jul 2026",
+        title: "DevOps Engineer & Network Administrator",
+        period: "Apr 2024 — Jul 2026",
         bullets: [
-          "Design CI/CD and maintained production services supporting both administrative and technical departments.",
-          "Designed and managed KSHRD's enterprise network using MikroTik routers and UniFi access points.",
-          "Administered Linux servers hosting websites, internal services, VPNs, and Network File System (NFS).",
-          "Maintained infrastructure High Availability (HA), and reliability across the organization.",
+          "Taught the DevOps engineer course in collaboration with a local banking partner.",
+          "Managed the center's networking and servers, and deployed internal and external services.",
+          "Periodically led and mentored development projects (mid-April to mid-July) and advanced student projects (October to December).",
         ],
       },
       {
-        title: "DevOps Instructor · Automated PaaS Project",
-        period: "2024",
+        title: "Cybersecurity Instructor",
+        period: "Mar 2025 — Jul 2026",
         bullets: [
-          "Led the development of a Kubernetes-based Platform-as-a-Service (PaaS), achieving Top 3 Project recognition.",
-          "Designed and implemented CI/CD pipelines using Jenkins, Kubernetes, and Argo CD, automating application delivery from source-code repositories to production environments. Automated PKI, SSL/TLS certificate provisioning, domain configuration, and Kubernetes application deployment.",
-          "Mentored students in collaboration with a local banking partner, guiding them in Kubernetes, CI/CD, and GitOps workflow.",
+          "Researched and taught a fundamental cybersecurity course.",
+          "Led and mentored PentraBox, an AI-assisted vulnerability assessment project integrating self-hosted LLMs with SonarQube, in collaboration with South Korean company Hunesion.",
         ],
       },
       {
-        title: "Cybersecurity Instructor · Hunesion Collaboration",
-        period: "2025",
+        title: "Java Instructor",
+        period: "Jan 2024 — Mar 2024",
         bullets: [
-          "Designed and delivered a cybersecurity training program focused on AI-assisted vulnerability assessment.",
-          "Mentored students in integrating LLMs with SonarQube, Subfinder, and GoBuster to improve vulnerability detection, remediation suggestions, and payload generation.",
-          "Collaborated with South Korean cybersecurity company Hunesion on course development and mentoring.",
+          "Taught Java from beginner level through OOP concepts, data structures, and the MVC pattern.",
         ],
       },
     ],
@@ -145,11 +134,11 @@ export const experiences: Experience[] = [
     company: "The University of Cambodia",
     location: "Phnom Penh",
     position: "IT Support",
-    type: "Internship",
+    type: "Internship · Part-Time",
     period: "Nov 2023 — Mar 2024",
     roles: [
       {
-        title: "IT Support",
+        title: "IT Support Internship",
         period: "Nov 2023 — Mar 2024",
         bullets: [
           "Responsible for setup computer operating system, network, and application installation.",
@@ -159,12 +148,13 @@ export const experiences: Experience[] = [
   },
 ];
 
-export type ProjectTag = "backend" | "devops";
+export type ProjectTag = "backend" | "devops" | "fullstack";
 
 export type Project = {
   name: string;
   org: string;
   year: string;
+  role: string;
   featured: boolean;
   tags: ProjectTag[];
   stack: string[];
@@ -173,70 +163,119 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    name: "Online Examination Platform (Spring Boot)",
+    name: "StackNotes (Spring Microservices)",
     org: "Korea Software HRD Center",
     year: "2024",
+    role: "Led Project",
     featured: true,
     tags: ["backend", "devops"],
     stack: [
       "Spring Boot",
+      "Microservices",
+      "API Gateway",
+      "Kafka",
+      "Next.js",
+      "PostgreSQL",
+      "Jenkins",
+      "Kubernetes",
+      "Argo CD",
+    ],
+    bullets: [
+      "Led and mentored the design and implementation of StackNotes, a collaborative platform with search, notifications, posting unresolved questions, and accepting answers as solutions, all within customizable workspaces.",
+      "Built on a microservice architecture with Spring Boot, an API Gateway, Kafka, Next.js, and PostgreSQL.",
+      "Delivered CI/CD for every service with Jenkins, Kubernetes, and Argo CD.",
+    ],
+  },
+  {
+    name: "Online Examination Platform (Spring Boot)",
+    org: "Korea Software HRD Center",
+    year: "2025",
+    role: "Backend & Deployment",
+    featured: true,
+    tags: ["backend", "devops"],
+    stack: [
+      "Spring Boot",
+      "Spring Security",
+      "Keycloak",
       "PostgreSQL",
       "Redis",
       "MinIO",
-      "Keycloak",
       "Docker",
-      "CI/CD",
     ],
     bullets: [
-      "Designed and deployed an online examination platform using Spring Boot, PostgreSQL, Redis, and MinIO following a modular RESTful architecture.",
-      "Containerized the application using Docker and automated deployment through CI/CD pipeline.",
-      "Implemented Keycloak-based Single Sign-On (SSO), Spring Security, Redis session management, and object storage integration with MinIO for secure file management.",
-      "Emulated Spring Boot Code Executor using containerized code execution.",
+      "Designed and implemented KSHRD's online examination platform API, handling real-time examination updates for 70 students simultaneously.",
+      "Implemented Keycloak-based Single Sign-On (SSO), Spring Security, Redis session management, PostgreSQL, and MinIO (S3-compatible) object storage for secure file management.",
+      "Containerized the application using Docker.",
     ],
   },
   {
-    name: "AI on Kubernetes Cluster",
+    name: "TestPilot (Full-Stack Project)",
+    org: "Korea Software HRD Center",
+    year: "2025",
+    role: "Led Project",
+    featured: false,
+    tags: ["fullstack"],
+    stack: ["Spring Boot", "Next.js", "Redis", "PostgreSQL"],
+    bullets: [
+      "Led and mentored the team in designing and implementing TestPilot, an API testing automation platform.",
+      "Enables developers to create, manage, and reuse custom test cases for API endpoints, streamlining automated testing and improving development efficiency.",
+    ],
+  },
+  {
+    name: "APILens (Full-Stack Project)",
     org: "Korea Software HRD Center",
     year: "2026",
-    featured: true,
-    tags: ["devops"],
-    stack: ["Kubernetes", "Cilium", "Istio Service Mesh", "Prometheus", "Grafana"],
-    bullets: [
-      "Designed and deployed a lightweight Kubernetes cluster to support AI workloads, internal services, and cloud-native applications.",
-      "Implemented Cilium CNI for container networking.",
-      "Configured Istio Service Mesh to provide secure service-to-service communication, traffic management, and mutual TLS.",
-      "Implemented monitoring with Prometheus, and Grafana.",
-      "Applied DevOps and DevSecOps practices to improve infrastructure automation, security, scalability, and operational reliability.",
-    ],
-  },
-  {
-    name: "Automated PaaS Platform",
-    org: "Korea Software HRD Center",
-    year: "2024",
+    role: "Led Project",
     featured: false,
-    tags: ["devops"],
-    stack: ["Kubernetes", "Jenkins", "Argo CD", "PKI", "cert-manager"],
+    tags: ["fullstack"],
+    stack: ["Spring Boot", "Spring AI", "Next.js", "PostgreSQL", "Swagger / OpenAPI"],
     bullets: [
-      "Kubernetes-based Platform-as-a-Service that automates application delivery from source-code repositories to production environments — Top 3 Project recognition.",
-      "CI/CD pipelines built with Jenkins, Kubernetes, and Argo CD.",
-      "Automated PKI, SSL/TLS certificate provisioning, domain configuration, and Kubernetes application deployment.",
-      "Built in collaboration with a local banking partner.",
+      "Led mentoring on the design and implementation of APILens, a centralized platform that helps development teams manage API changes across versions.",
+      "Provides API version tracking, breaking-change detection, and team collaboration.",
+      "Built with Spring Boot, Next.js, PostgreSQL, and Spring AI integrated with Swagger/OpenAPI to simplify API change management.",
     ],
   },
 ];
 
 export const education = [
   {
-    degree: "Bachelor of Information Technology (IT)",
-    school: "CoST | The University of Cambodia",
+    degree: "Bachelor Degree of Information Technology (IT)",
+    school: "The University of Cambodia",
     period: "2020 — 2023",
     detail: "GPA: 3.51 / 4.0",
   },
   {
     degree: "High School Diploma",
-    school: "Preah Bat Norodom High School | Prey Veng",
+    school: "Preah Bat Norodom High School",
     period: "2018 — 2019",
     detail: "",
+  },
+];
+
+export type Training = {
+  name: string;
+  org: string;
+  period: string;
+  detail: string;
+  award: string;
+};
+
+export const training: Training[] = [
+  {
+    name: "Full-Stack with Blockchain Technology",
+    org: "Korea Software HRD Center",
+    period: "Jul 2023 — Dec 2023",
+    detail:
+      "Studied blockchain with Hyperledger and the NoSQL database CouchDB. Backend developer and blockchain infrastructure owner for Certify, a platform that issues certificates from templates and stores them securely on a blockchain ledger.",
+    award: "Top 1 Award",
+  },
+  {
+    name: "Intensive Full-Stack Web Development",
+    org: "Korea Software HRD Center",
+    period: "Feb 2023 — Jul 2023",
+    detail:
+      "Backend developer for Portify, a platform for creating portfolios and seeking jobs, using Spring MVC, JWT, and a PostgreSQL database I designed.",
+    award: "Top 1 Award",
   },
 ];
 
